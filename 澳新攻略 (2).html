@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澳新自由行攻略 2026.12.18–12.30</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#f3f6ef;--card:#fff;--tx:#23301f;--mu:#667563;--bd:#dfe6d6;--pr:#2f7d3a;--prl:#dff0d8;--ac:#c2410c;--acl:#ffedd5;--am:#a16207;--aml:#fef3c7;--r:14px;--sh:0 4px 18px rgba(30,60,20,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+header{position:sticky;top:0;z-index:1000;color:#fff;padding:14px 22px;background:linear-gradient(180deg,#5c9a3c,#2f6a2a);background-size:cover;background-position:center 60%}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,40,10,.35),rgba(10,40,10,.6))}
+.hin{position:relative;max-width:1480px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:1.25rem;text-shadow:0 2px 6px rgba(0,0,0,.5)}header p{font-size:.8rem;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}.nt{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5);padding:6px 13px;border-radius:99px;cursor:pointer;font-size:.84rem}.nt.on{background:#fff;color:var(--pr);font-weight:700}
+.main{max-width:1480px;margin:auto;padding:16px 18px 40px}.panel{display:none}.panel.on{display:block}
+.split{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}.split.medium{grid-template-columns:1fr 1fr}
+@media(max-width:1000px){.split,.split.medium{grid-template-columns:1fr}.rs{position:relative!important;top:0!important}}
+.rs{position:sticky;top:96px;display:flex;flex-direction:column;gap:12px}
+.mapc{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--bd);overflow:hidden;display:flex;flex-direction:column}
+.split.small .mapc{height:380px}.split.medium .mapc{height:calc(100vh - 120px);min-height:520px}.split.medium .widget{display:none}
+.mapc.full{position:fixed;inset:0;z-index:3000;height:100vh!important;border-radius:0}
+.mt{padding:7px 9px;background:#f6f9f1;border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.tg{display:flex;gap:4px;flex-wrap:wrap}.tb{padding:3px 8px;border:1px solid var(--bd);background:#fff;border-radius:7px;font-size:.73rem;cursor:pointer}.tb.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.exit{display:none;background:#b91c1c;color:#fff;border-color:#b91c1c;font-weight:700}.mapc.full .exit{display:inline-block}
+#map{flex:1;min-height:200px}#exitFab{display:none;position:absolute;top:60px;right:14px;z-index:1200;background:#b91c1c;color:#fff;border:2px solid #fff;border-radius:99px;padding:8px 16px;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}.mapc.full #exitFab{display:block}#gframe{flex:1;border:0;width:100%;display:none;min-height:200px}.nopic{display:flex;height:100%;align-items:center;justify-content:center;text-align:center;font-size:.75rem;color:#355;padding:8px;text-decoration:none}.lg{padding:5px 10px;font-size:.7rem;color:var(--mu);display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--bd)}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:3px}
+.widget{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:.8rem}
+.wt{font-weight:700;color:var(--pr)}.wbox{background:#f2f8ec;border-radius:9px;padding:8px 10px}
+.fx{display:flex;gap:6px;margin-top:5px;align-items:center}.fx input,.fx select{padding:4px 7px;border:1px solid var(--bd);border-radius:7px}.fx input{width:90px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pill{padding:4px 10px;border-radius:99px;border:1px solid var(--bd);background:#fff;font-size:.76rem;cursor:pointer}.pill.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.day{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:15px;overflow:hidden}
+.dh{padding:11px 16px;background:#f6f9f1;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.dt{font-weight:700;display:flex;gap:8px;align-items:center}.badge{font-size:.7rem;padding:2px 8px;border-radius:99px;background:var(--prl);color:var(--pr)}
+.wp{font-size:.74rem;background:var(--aml);color:var(--am);padding:3px 9px;border-radius:99px}
+.db{padding:12px 16px}.stay{background:#f1f6ea;border-left:4px solid var(--pr);padding:8px 11px;border-radius:6px;font-size:.8rem;margin-bottom:9px}.stay b.g{color:var(--pr)}
+.alert{background:var(--acl);border-left:4px solid var(--ac);color:#7c2d12;padding:7px 11px;border-radius:6px;font-size:.8rem;margin-bottom:9px}
+.rt{display:inline-block;margin:0 0 9px;font-size:.76rem;color:#1d4ed8;text-decoration:none;font-weight:600}
+.fi{border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;background:#fff}
+.fh{padding:9px 11px}.fr{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.tm{font-size:.74rem;font-weight:700;color:var(--pr);background:var(--prl);padding:2px 7px;border-radius:6px;margin-right:6px}.nm{font-weight:700;font-size:.9rem}
+.wish{font-size:.67rem;background:#fef08a;color:#854d0e;padding:1px 6px;border-radius:4px;margin-left:4px}.exp{font-size:.67rem;background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:4px;margin-left:4px}
+.ab button{font-size:.72rem;border:none;border-radius:6px;padding:3px 8px;cursor:pointer;margin-left:4px;font-weight:600}.loc{background:#dbeafe;color:#1d4ed8}.unf{background:#eef2e8;color:#334}
+.trn{font-size:.78rem;color:#475569;margin-top:4px}.bt{font-size:.76rem;color:#166534;margin-top:2px}
+.fb{display:none;padding:10px 12px;background:#f8faf4;border-top:1px solid var(--bd)}.fi.open .fb{display:grid;grid-template-columns:190px 1fr;gap:12px}
+@media(max-width:640px){.fi.open .fb{grid-template-columns:1fr}}
+.pic{height:125px;border-radius:8px;background:linear-gradient(135deg,#cfe0c3,#9bb88c);overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+.ds{font-size:.83rem;color:#334}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px;margin-top:12px}
+.ic{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.fp{height:160px;background:linear-gradient(135deg,#cfe0c3,#9bb88c)}.fp img{width:100%;height:100%;object-fit:cover}
+.icb{padding:12px 14px;font-size:.82rem;display:flex;flex-direction:column;gap:5px}.icb h3{font-size:.95rem}.mt2{font-size:.76rem;color:var(--mu)}
+.sec{font-size:1.1rem;font-weight:700;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin:8px 0 14px;font-size:.83rem}
+th,td{padding:8px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:#eef4e6}
+ul.ck{margin:6px 0 10px 18px;font-size:.84rem}ul.ck li{margin-bottom:4px}
+.wxwin{margin-top:10px;background:#fff;border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}.wxbar{display:flex;justify-content:space-between;padding:8px 12px;background:#f6f9f1;border-bottom:1px solid var(--bd);font-weight:700;font-size:.85rem}.wxbar a{font-weight:600;color:#1d4ed8;text-decoration:none;font-size:.78rem}.wxf{width:100%;height:430px;border:0}.wxnow{padding:10px 12px;font-size:.9rem}.wxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;padding:8px 12px 12px}.wxd{border:1px solid var(--bd);border-radius:10px;padding:6px 8px;font-size:.74rem;text-align:center;background:#fafcf7}.wxd.trip{border:2px solid var(--pr);background:#eef7e8}.wi{font-size:1.5rem}.tg2{color:var(--mu);font-size:.65rem}</style></head><body>
+<header id="hd"><div class="hin"><div><h1>🌿 澳新三人自由行攻略 · 2026.12.18 – 12.30</h1><p>公共交通 + 一日游｜墨尔本 → 悉尼 → 皇后镇 → 库克山 → 费尔利 → 蒂卡波 → 基督城</p></div>
+<div class="nav"><button class="nt on" onclick="sw('it',this)">🗺️ 行程与地图</button><button class="nt" onclick="sw('fd',this)">☕ 美食</button><button class="nt" onclick="sw('wx',this)">🌦️ 天气预报</button><button class="nt" onclick="sw('pp',this)">🎒 入境·电话卡·订单</button></div></div></header>
+<div class="main">
+<div id="p-it" class="panel on">
+<div class="top"><div class="tg" id="dayBar"></div><div class="tg"><button class="tb" onclick="allF(1)">📂 全部展开</button><button class="tb" onclick="allF(0)">📁 全部折叠</button></div></div>
+<div class="split small" id="split"><div id="list"></div>
+<div class="rs"><div class="mapc" id="mapc"><div class="mt">
+<div class="tg" id="regs"><button class="tb on" onclick="reg('all',this)">全景</button><button class="tb" onclick="reg('mel',this)">墨尔本</button><button class="tb" onclick="reg('syd',this)">悉尼</button><button class="tb" onclick="reg('zqn',this)">皇后镇</button><button class="tb" onclick="reg('tek',this)">南岛中部</button></div>
+<div class="tg" id="lyr"><button class="tb on" onclick="lay('gm',this)">Google地图</button><button class="tb" onclick="lay('gs',this)">卫星</button><button class="tb" onclick="lay('osm',this)">OSM</button></div>
+<div class="tg" id="szs"><button class="tb on" onclick="msz('small',this)">小</button><button class="tb" onclick="msz('medium',this)">中</button><button class="tb" onclick="msz('large',this)">大(全屏)</button><button class="tb exit" onclick="msz('small')">✕ 退出全屏</button></div></div>
+<button id="exitFab" onclick="msz('small')">✕ 退出全屏</button><div id="map"></div>
+<div class="lg"><span><i class="dot" style="background:#7c3aed"></i>住宿</span><span><i class="dot" style="background:#2f7d3a"></i>景点</span><span><i class="dot" style="background:#e11d48"></i>美食</span><span><i class="dot" style="background:#2563eb"></i>交通</span><span><i class="dot" style="background:#d97706"></i>购物</span><span>虚线=当日路线（先选某一天）</span></div></div>
+<div class="widget"><div class="wt">💱 汇率换算 <span id="fxs" style="font-weight:400;color:var(--mu);font-size:.74rem">(参考值)</span></div><div class="wbox"><div class="fx"><input type="number" id="fa" value="50" oninput="fxc()"><select id="fc" onchange="fxc()"><option>AUD</option><option>NZD</option></select></div><div id="fr" style="font-weight:700;color:var(--pr);margin-top:4px"></div></div></div></div></div></div>
+
+<div id="p-fd" class="panel"><div class="sec">☕ 美食与咖啡（⭐=你的心愿单）</div>
+<div class="alert"><b>🍔 关于“Fairlie burger”：</b>我没查到费尔利有叫这个名字的汉堡店。你听说的应该是皇后镇的 <b>Fergburger</b>（名字像）；费尔利出名的是 <b>Fairlie Bakehouse 肉派</b>。⚠️ Fergburger <b>圣诞节(12.25)全天休息</b>（多个来源一致），其余日子约 8:00–凌晨营业 → 建议 12.26 米尔福德回来后吃，营业时间出发前仍请用 Google Maps 核实。</div>
+<div class="tg" id="fbar"><button class="pill on" onclick="ff('all',this)">全部</button><button class="pill" onclick="ff('mel',this)">墨尔本</button><button class="pill" onclick="ff('syd',this)">悉尼</button><button class="pill" onclick="ff('nz',this)">新西兰</button></div><div class="grid" id="fg"></div></div>
+
+<div id="p-wx" class="panel"><div class="sec">🌦️ 实时天气预报</div>
+<div class="tg" id="wxr"></div><div class="tg" id="wxc" style="margin-top:8px"></div>
+<div class="wxwin"><div class="wxbar"><span id="wxt"></span><a id="wxl" target="_blank">🔗 打开官方页面</a></div><div id="wxb"></div></div>
+<div class="mt2" style="margin-top:6px">澳洲：BOM 没有提供网页嵌入小组件，所以这里显示由 BOM ACCESS-G 模型驱动的实时预报（超出该模型天数的日期用通用模型补足，卡片上会标注），并附 BOM 官方页链接。新西兰：直接嵌入 MetService 官方小组件。绿框日期为行程日。</div></div>
+<div id="p-pp" class="panel">
+<div class="sec">🛃 入境（食物一定申报！）</div><ul class="ck">
+<li><b>澳大利亚（12.18 抵墨尔本）：</b>入境卡勾选“携带食品/动植物产品”。肉、蛋、奶制品、水果、种子、木制品都要申报；不确定就申报——申报后被没收没事，隐瞒会被罚款。</li>
+<li><b>新西兰（12.25 悉尼→皇后镇）：</b>先在线填 <b>NZ Traveller Declaration</b>（航班前72小时内）。从澳洲带来的零食、户外徒步鞋/帐篷/登山杖必须申报并保持洁净，否则可能当场罚款。</li>
+<li>签证/电子授权（澳 ETA/eVisitor 或访客签证、新 NZeTA+IVL）请确认已办妥；三人需各自持有。</li></ul>
+<div class="sec">📱 电话卡 & 交通卡</div><ul class="ck">
+<li><b>澳洲：</b>Optus 预付卡，在 <b>Coles 超市</b>买通常更便宜；墨尔本机场落地后先用机场WiFi，12.19 逛 CBD 时在 Coles 买并激活（需护照）。</li>
+<li><b>新西兰：</b>你说的 <b>Skinny Travel 卡 (约 NZ$20)</b> 和 <b>Bee 公交卡</b>。⚠️ <b>12.25 圣诞节新西兰大部分商店休息</b>，落地当天很可能买不到——建议：①提前买 eSIM 兜底；或 ②12.26/12.27 在镇中心超市买卡。Bee 卡 12.25 当天公交也大概率停运，所以 12.25 不需要。米尔福德峡湾基本无信号，下载离线地图。</li></ul>
+<div class="sec">⚠️ 订单核对时发现的问题</div><ul class="ck">
+<li><b>所有订单都只有 Yi Zhao 一人</b>（航班、巴士、床位均 1 位）。另外两位同伴要自己买机票/车票/住宿，请核对。</li>
+<li><b>Lakes Edge Lodge 订单姓名是 Yajing Fu</b>，不是 Yi Zhao，入住需出示该姓名证件，请确认是否订错/订给同伴。</li>
+<li>Haka House、Nomads 均<b>不可取消</b>；Gladstone Hotel 12.24 前可免费取消。</li>
+<li>12.26 米尔福德一日游、12.27 瓦纳卡巴士<b>文件里没有预订</b>，请尽快订。</li></ul>
+<div class="sec">🌤️ 天气穿搭</div><table><tr><th>城市</th><th>白天/夜间</th><th>日落</th><th>建议</th></tr>
+<tr><td>墨尔本</td><td>24–26 / 14–16°C</td><td>~20:40</td><td>一日四季：短袖+薄外套+墨镜</td></tr>
+<tr><td>悉尼</td><td>25–27 / 18–19°C</td><td>~20:05</td><td>紫外线强：SPF50、泳衣、徒步鞋</td></tr>
+<tr><td>皇后镇/瓦纳卡</td><td>19–22 / 9–10°C</td><td>~21:30</td><td>洋葱穿法：T恤+抓绒+冲锋衣</td></tr>
+<tr><td>库克山/蒂卡波</td><td>18–20 / 5–8°C</td><td>~21:25</td><td>观星穿羽绒服、帽子、手套</td></tr></table>
+<div class="sec">📋 已有订单</div><table><tr><th>日期</th><th>内容</th><th>时间/地点</th><th>编号</th></tr>
+<tr><td>12.18</td><td>酷航 TR38 SIN→MEL</td><td>10:55→21:20（0PC）</td><td>MC1SRW</td></tr>
+<tr><td>12.18–22</td><td>Little Drifter Melbourne</td><td>167 Franklin St（4人女生床位）</td><td>Agoda 2062819496（不可退）</td></tr>
+<tr><td>12.22</td><td>澳航 QF462 MEL T1→SYD T3</td><td>16:00→17:30</td><td>DRP75C</td></tr>
+<tr><td>12.22–25</td><td>YHA Sydney Harbour</td><td>110 Cumberland St, The Rocks</td><td>Agoda 2062822445</td></tr>
+<tr><td>12.25</td><td>维珍 VA161 SYD T1→ZQN</td><td>09:15→14:15</td><td>EUOOJK</td></tr>
+<tr><td>12.25</td><td>SuperShuttle（已付，1人）</td><td>ZQN 14:30 → Haka House</td><td>9967441</td></tr>
+<tr><td>12.25–27</td><td>Haka House Queenstown Lakefront</td><td>88-90 Lake Esplanade</td><td>美团 2591448911</td></tr>
+<tr><td>12.27–28</td><td>Nomads Queenstown</td><td>5/11 Church St（入住15:00后）</td><td>EXP-2591472786</td></tr>
+<tr><td>12.28</td><td>GreatSights GA9662</td><td>Athol St 7:45→Fairlie 16:04，提前15分钟</td><td>1A27752</td></tr>
+<tr><td>12.28–29</td><td>Gladstone Hotel</td><td>43 Main St, Fairlie</td><td>20445862</td></tr>
+<tr><td>12.29</td><td>InterCity IC9557</td><td>Fairlie BP站 11:25→Tekapo 12:05</td><td>1A27752</td></tr>
+<tr><td>12.29–30</td><td>Lakes Edge Lodge（姓名 Yajing Fu）</td><td>2 Lakeside Dr, Tekapo</td><td>8261029060303323</td></tr>
+<tr><td>12.30</td><td>Tekapo Bus TKB1</td><td>Dark Sky 外 9:15→Hornby 12:30</td><td>Voucher 2530 / PIN 2531</td></tr>
+<tr><td>12.30</td><td>纽航 NZ64 CHC→SIN</td><td>17:05→22:40（2×23kg）</td><td>BBYE6H</td></tr></table></div>
+</div>
+<script>
+// ---------- 图片：从维基百科按关键词取真实照片 ----------
+const imgCache={};
+async function jget(u){const r=await fetch(u);return r.json()}
+async function wiki(q,size=640){const k=q+size;if(k in imgCache)return imgCache[k];let u=null;
+ try{const j=await jget('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=4&prop=pageimages&piprop=thumbnail&pithumbsize='+size+'&format=json&origin=*');
+  const ps=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);const p=ps.find(x=>x.thumbnail);if(p)u=p.thumbnail.source}catch(e){}
+ if(!u)try{const j=await jget('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=6&prop=imageinfo&iiprop=url|mime&iiurlwidth='+size+'&format=json&origin=*');
+  const ps=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);const p=ps.find(x=>x.imageinfo&&/jpeg/.test(x.imageinfo[0].mime));if(p)u=p.imageinfo[0].thumburl}catch(e){}
+ return imgCache[k]=u}
+function fillImg(box,q){wiki(q).then(u=>{if(box.querySelector('img'))return;
+ const fb=()=>{box.innerHTML='<a class="nopic" target="_blank" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)+'">🖼️ 图片未能加载<br>点击搜索「'+q+'」</a>'};
+ if(!u)return fb();const im=new Image();im.referrerPolicy='no-referrer';im.alt=q;im.onload=()=>{box.innerHTML='';box.appendChild(im)};im.onerror=fb;im.src=u})}
+wiki('Grassland meadow green landscape',1600).then(u=>{if(u)document.getElementById('hd').style.backgroundImage="url('"+u+"')"});
+
+// ---------- 地点 ----------
+const P={};[
+['mel-apt','mel','transit','墨尔本机场 MEL',-37.669,144.841,'12.18 21:20 抵达；12.22 QF462 T1 起飞'],
+['mel-stay','mel','stay','Little Drifter Melbourne（住宿）',-37.8087,144.9585,'167 Franklin St，维妈市场旁，免费电车区'],
+['mel-qvm','mel','sight','维多利亚女王市场',-37.8076,144.9568,'周六约6:00–16:00，周一/周三闭市'],
+['mel-plus','mel','food','Plus Coffee & Kitchen ⭐',-37.8054,144.9598,'28 Leicester St，Turkish Egg With Special Lamb'],
+['mel-doh','mel','food','DOH 黑芝麻拿铁 ⭐',-37.8074,144.9591,'9 Dhanga Djeembana Walk'],
+['mel-slv','mel','sight','维多利亚州立图书馆',-37.8098,144.9652,'八角形穹顶阅览室，免费'],
+['mel-dukes','mel','food','Dukes Coffee Roasters ⭐',-37.8165,144.966,'247 Flinders Ln（周日休）'],
+['mel-ngv','mel','sight','NGV 维多利亚国立美术馆',-37.8226,144.9689,'常设展免费，17:00闭馆'],
+['mel-stk','mel','sight','St Kilda 日落 & 小企鹅',-37.8641,144.9675,'96路电车直达，防波堤看企鹅'],
+['mel-gor','mel','sight','大洋路十二门徒岩',-38.6657,143.1045,'一日游小团'],
+['mel-puff','mel','sight','普芬比利蒸汽小火车 Belgrave',-37.9092,145.3551,'Belgrave线火车约70分钟'],
+['mel-lune','mel','food','Lune Croissanterie CBD ⭐',-37.8147,144.9693,'161 Collins St，仅周一至五'],
+['mel-op25','mel','food','Operator 25 ⭐',-37.8112,144.9567,'25 Wills St'],
+['mel-coles','mel','shop','Coles（Southern Cross 站附近，买 Optus 卡）',-37.8183,144.9525,'位置为大致坐标，请用地图核实及营业时间'],
+['mel-vu','mel','sight','Victoria University City Tower ⭐',-37.813,144.9585,'370 Little Lonsdale St，母校打卡'],
+['mel-vufp','mel','sight','VU Footscray Park 主校区 ⭐',-37.7935,144.8995,'Southern Cross 乘火车约10分钟至 Footscray'],
+['mel-ovl','mel','food','Overlay Coffee ⭐',-37.8126,144.9602,'320 Little Lonsdale St，Peanut Cream Latte'],
+['mel-max','mel','food','Max on Hardware ⭐',-37.8131,144.9613,'54-58 Hardware Ln'],
+['mel-arc','mel','sight','Block / Royal Arcade 拱廊',-37.8153,144.9634,'19世纪拱廊与独立书店'],
+['mel-fitz','mel','sight','Fitzroy 复古街区',-37.7985,144.9785,'11路电车'],
+['syd-apt','syd','transit','悉尼机场 SYD',-33.9399,151.1753,'T8 机场线直达 Circular Quay'],
+['syd-stay','syd','stay','YHA Sydney Harbour（住宿）',-33.8594,151.2069,'110 Cumberland St, The Rocks'],
+['syd-sln','syd','sight','State Library NSW',-33.8666,151.2128,'Macquarie St，免费参观'],
+['syd-hyde','syd','sight','Hyde Park & 圣玛丽教堂',-33.8731,151.2111,'林荫大道'],
+['syd-th','syd','sight','Town Hall 市政厅',-33.8732,151.2069,'维多利亚式建筑'],
+['syd-hay','syd','sight','Haymarket 唐人街',-33.8794,151.2045,'晚餐'],
+['syd-wat','syd','sight','Watsons Bay ⭐',-33.8435,151.2816,'F9轮渡，The Gap'],
+['syd-dia','syd','sight','Diamond Bay 悬崖 ⭐',-33.8602,151.2837,'380路或步行30分钟'],
+['syd-ice','syd','sight','Bondi Icebergs 泳池 ⭐',-33.8955,151.2743,'Bondi–Coogee 步道起点'],
+['syd-anita','syd','food','Anita Gelato Bondi ⭐',-33.8902,151.2752,'180 Campbell Parade'],
+['syd-coo','syd','sight','Coogee Beach ⭐',-33.9203,151.2582,'步道终点，373路回市区'],
+['syd-usyd','syd','sight','悉尼大学 ⭐',-33.8886,151.1873,'四方庭院'],
+['syd-kia','syd','sight','Kiama 喷水洞 ⭐',-34.6718,150.863,'South Coast线火车'],
+['syd-ger','syd','sight','Gerringong 小镇 ⭐',-34.7458,150.8286,'Kiama再一站'],
+['zqn-apt','zqn','transit','皇后镇机场 ZQN',-45.0211,168.7392,'SuperShuttle 接机'],
+['zqn-haka','zqn','stay','Haka House Lakefront（住宿）',-45.0352,168.6535,'88-90 Lake Esplanade'],
+['zqn-super','zqn','shop','镇中心 Woolworths（绿色超市，买 Skinny 卡）',-45.0316,168.6625,'位置为大致坐标，请用地图核实；圣诞节通常休息'],
+['zqn-gar','zqn','sight','皇后镇花园 & 湖畔',-45.0368,168.6597,'湖畔散步'],
+['zqn-sky','zqn','sight','Skyline 缆车 & Luge',-45.0273,168.6562,'节假日营业时间需核实'],
+['zqn-ferg','zqn','food','Fergburger',-45.0317,168.6594,'12.25休息！'],
+['zqn-mil','zqn','sight','米尔福德峡湾 ⭐',-44.6716,167.9256,'一日游（需预订）'],
+['zqn-nom','zqn','stay','Nomads Queenstown（住宿）',-45.0322,168.6615,'5/11 Church St'],
+['zqn-wan','zqn','sight','瓦纳卡 孤独的树 ⭐',-44.6987,169.1173,'湖边'],
+['zqn-jack','zqn','sight',"Jack's Point 杰克角 ⭐",-45.0837,168.7385,'Orbus 4路'],
+['zqn-arrow','zqn','sight','Arrowtown 箭镇（备选）',-44.9386,168.8346,'淘金古镇与华人矿工村'],
+['zqn-glen','zqn','sight','Glenorchy 格林诺奇（备选）',-44.8511,168.3883,'公共交通少'],
+['tek-cook','tek','sight','库克山国家公园',-43.7346,170.0962,'GreatSights途经'],
+['tek-fair','tek','stay','Gladstone Hotel & Fairlie Bakehouse',-44.0991,170.8295,'43 Main St / 74 Main St'],
+['tek-stay','tek','stay','Lakes Edge Lodge（住宿）',-44.0018,170.4712,'2 Lakeside Dr'],
+['tek-church','tek','sight','好牧羊人教堂 & 鲁冰花',-44.0033,170.482,'湖畔步道'],
+['tek-john','tek','sight','Mt John 约翰山',-43.9853,170.4649,'步行约50分钟，Astro Cafe'],
+['tek-dark','tek','transit','Dark Sky 巴士站',-44.0042,170.4778,'1 Motuariki Lane'],
+['tek-hornby','tek','shop','基督城 Hornby (The Hub)',-43.5432,172.5236,'超市采购'],
+['tek-chc','tek','transit','基督城机场 CHC',-43.4894,172.5322,'17:05 NZ64']
+].forEach(a=>P[a[0]]={id:a[0],city:a[1],cat:a[2],name:a[3],lat:a[4],lng:a[5],info:a[6]});
+
+// ---------- 行程 ----------
+const D=[
+{id:'12-18',date:'12.18 周五',badge:'抵达墨尔本',w:'24/14°C 晴',wear:'短袖+薄外套',stay:'mel-stay',st:'Little Drifter Melbourne · 167 Franklin St',dep:'21:20 落地出关后乘 SkyBus 到 Southern Cross（约30分钟），再步行/免费电车约6分钟到青旅。',al:'TR38 为 0PC 托运，请确认行李额。',it:[
+{t:'10:55–21:20',n:'酷航 TR38 飞墨尔本',p:'mel-apt',w:'Melbourne Airport',b:'夜间 SkyBus 24 小时运营',d:'樟宜 10:55 起飞，21:20 抵达。',tr:'SkyBus 至 Southern Cross 站'},
+{t:'21:45–23:00',n:'📱 买 Optus 电话卡 + Myki 交通卡',p:'mel-coles',w:'Myki card Melbourne',b:'⭐ 到 Southern Cross 后顺路买；买不到就 12.19 早上再买',d:'Optus 预付卡在 Coles 超市买更便宜（需护照激活）；Myki 可在 Southern Cross 站、SkyBus 站点或便利店（7-Eleven）买并充值，CBD 免费电车区内不用刷，96 路去 St Kilda 要用。深夜 Coles 是否营业请先用地图核实。',tr:'SkyBus 到 Southern Cross 站，Coles 步行即到'},
+{t:'22:30',n:'入住 Little Drifter',p:'mel-stay',w:'Queen Victoria Market Melbourne',b:'深夜快速入住',d:'位于 CBD 北侧，紧邻维妈市场，出门即免费电车区。',tr:'Southern Cross 步行/Uber 约6分钟'}]},
+{id:'12-19',date:'12.19 周六',badge:'墨尔本·分头行动',w:'25/15°C 晴',wear:'夏装+薄外套（海边晚上风大）',stay:'mel-stay',st:'Little Drifter · 167 Franklin St',dep:'出门左转步行3分钟到维妈。下午同伴看《窈窕淑女》(14:00–17:00)，你去 VU：全部在 CBD，步行/免费电车即可。',al:'维妈周六营业；周一、周三闭市。还要在 Coles 买 Optus 电话卡。',it:[
+{t:'08:30–10:45',n:'维妈市场 + Plus Coffee + DOH',p:'mel-qvm',pl:['mel-qvm','mel-plus','mel-doh'],wish:1,w:'Queen Victoria Market',b:'⭐ 8:30–10:30，咖啡排队较短',d:'先逛市场，再去 Plus 吃 Turkish Egg With Special Lamb，DOH 喝黑芝麻拿铁配甜甜圈。',tr:'青旅步行 3–5 分钟'},
+{t:'11:00–13:30',n:'州立图书馆 + Dukes 咖啡',p:'mel-slv',pl:['mel-slv','mel-dukes'],wish:1,w:'State Library Victoria',b:'⭐ 中午避晒进馆；Dukes 周日休',d:'1854年的八角穹顶阅览室，之后去 Flinders Ln 喝澳白/拿铁。',tr:'Swanston St 免费电车或步行'},
+{t:'14:00–17:00',n:'【你独自】VU City Tower + Overlay 咖啡',p:'mel-vu',pl:['mel-vu','mel-ovl'],wish:1,w:'Victoria University Melbourne',b:'⭐ 下午光线柔和，打卡拍照即可',d:'母校 City Tower 外观与大堂打卡，隔壁 Overlay 喝 Peanut Cream Latte。若时间充裕，乘火车到 Footscray 看 Footscray Park 主校区（暑假期间校园较安静）。',tr:'青旅步行约8分钟；Footscray：Southern Cross 火车约10分钟'},
+{t:'18:00–22:00',n:'St Kilda 日落 & 小企鹅',p:'mel-stk',w:'St Kilda Pier Melbourne',b:'⭐ 日落约 20:40；天黑后（~21:00）企鹅上岸',d:'Acland St 吃晚餐，栈桥看日落；防波堤免费看小蓝企鹅，禁闪光灯。',tr:'CBD 乘 96 路电车约25分钟（Myki）'}]},
+{id:'12-20',date:'12.20 周日',badge:'大洋路一日游',w:'23/13°C 风大',wear:'长裤+防风外套+运动鞋',stay:'mel-stay',st:'Little Drifter · 167 Franklin St',dep:'小团通常在 CBD 集合点（离青旅步行约5分钟）上车。',it:[
+{t:'07:30–20:00',n:'【推荐】大洋路十二门徒岩小团一日游',p:'mel-gor',exp:1,w:'Twelve Apostles Victoria',b:'⭐ 下午顺光拍十二门徒岩最美',d:'不自驾最省心：海岸公路、阿波罗湾、野生考拉、十二门徒岩。需提前网上预订，约12小时。',tr:'小团接送，需提前预订'},
+{t:'备选 09:00–15:30',n:'【备选】普芬比利蒸汽小火车',p:'mel-puff',exp:1,w:'Puffing Billy Railway',b:'⭐ 上午班次光线最好',d:'百年森林小火车，Metro 火车即可到达，适合想轻松一点的一天。二选一即可。',tr:'Flagstaff 站乘 Belgrave 线约70分钟，步行2分钟'}]},
+{id:'12-21',date:'12.21 周一',badge:'墨尔本美食人文',w:'26/15°C 晴',wear:'休闲装，舒适鞋',stay:'mel-stay',st:'Little Drifter · 167 Franklin St',dep:'今天全部在 CBD，步行/免费电车。',al:'Lune CBD 店仅周一至五营业，所以安排今天；维妈周一闭市。',it:[
+{t:'08:15–10:30',n:'Lune 杏仁可颂 + Operator 25 早午餐',p:'mel-lune',pl:['mel-lune','mel-op25'],wish:1,w:'Croissant',b:'⭐ 8:15 前后到 Lune，排队短、最酥',d:'先买 Lune 杏仁可颂，再去 Operator 25 点咸口早午餐（避开甜腻法式吐司）。',tr:'步行/免费电车'},
+{t:'11:00–14:30',n:'NGV 维多利亚国立美术馆',p:'mel-ngv',w:'National Gallery of Victoria',b:'⭐ 中午室内避暑（17:00闭馆）',d:'澳洲最古老美术馆，水幕玻璃门，常设展免费。',tr:'Flinders St 站乘电车过河'},
+{t:'15:00–19:30',n:'拱廊书店漫步 + Max on Hardware 晚餐',p:'mel-arc',pl:['mel-arc','mel-max'],wish:1,w:'Royal Arcade Melbourne',b:'⭐ 下午逛拱廊；18:00 去 Hardware Lane 氛围最好',d:'Block / Royal Arcade、Readings 书店，晚餐点海鲜烩饭、牛肉沙拉、蒜香辣海鲜意面。',tr:'CBD 步行'}]},
+{id:'12-22',date:'12.22 周二',badge:'墨尔本→悉尼',w:'26/18°C 晴',wear:'轻便装',stay:'syd-stay',st:'YHA Sydney Harbour · 110 Cumberland St, The Rocks',dep:'早上退房寄存行李，乘11路电车去 Fitzroy；13:00 前取行李，Southern Cross 乘 SkyBus 去 MEL T1。',it:[
+{t:'09:30–12:30',n:'Fitzroy 复古艺术街区',p:'mel-fitz',w:'Fitzroy Victoria Brunswick Street',b:'⭐ 10:00 后小店开门',d:'独立书店、黑胶店和咖啡馆，有人文气息。',tr:'Elizabeth St 乘 11 路电车'},
+{t:'13:30–17:30',n:'SkyBus → QF462 飞悉尼',p:'mel-apt',w:'Melbourne Airport',b:'提前2小时到 T1',d:'16:00 起飞，17:30 抵达 T3。',tr:'SkyBus + QF462'},
+{t:'18:45–21:30',n:'Citywalk：Circular Quay → State Library → Hyde Park → Town Hall → Haymarket',p:'syd-sln',pl:['syd-stay','syd-sln','syd-hyde','syd-th','syd-hay'],wish:1,w:'Hyde Park Sydney',b:'⭐ 19:00–20:30 日落蓝调，游客少',d:'T8 到 Circular Quay，先放行李到 YHA，再沿 Macquarie St 走到 State Library NSW、Hyde Park、Town Hall，最后在 Haymarket 唐人街吃晚饭，T8 回 Circular Quay。',tr:'T8 机场线 + 步行约3.5km（Opal/刷卡）'}]},
+{id:'12-23',date:'12.23 周三',badge:'悉尼东海岸',w:'27/19°C 强日晒',wear:'夏装+泳衣+防晒+帽子',stay:'syd-stay',st:'YHA Sydney Harbour · 110 Cumberland St',dep:'出门步行5分钟到 Circular Quay 2号码头，刷卡乘 F9 轮渡。',it:[
+{t:'08:30–11:30',n:'Watsons Bay & Diamond Bay',p:'syd-wat',pl:['syd-wat','syd-dia'],wish:1,w:'Watsons Bay New South Wales',b:'⭐ 上午海面最蓝',d:'F9 轮渡约20分钟，走 The Gap 与灯塔，再到 Diamond Bay 悬崖步道。',tr:'F9 轮渡 → 380 路公交'},
+{t:'11:45–16:30',n:'Bondi Icebergs + Anita Gelato + Bondi–Coogee 步道',p:'syd-ice',pl:['syd-ice','syd-anita','syd-coo'],wish:1,w:'Bondi Icebergs Pool',b:'⭐ 中午打卡泳池，下午沿海风走',d:'步道约6公里，需2–2.5小时。Anita Gelato Bondi 店在 Campbell Parade。',tr:'380 路到 Bondi → 徒步至 Coogee → 373 路回市区'}]},
+{id:'12-24',date:'12.24 周四 平安夜',badge:'悉尼大学 & 南岸',w:'26/18°C 晴',wear:'休闲装+薄外套',stay:'syd-stay',st:'YHA Sydney Harbour · 110 Cumberland St',dep:'步行5分钟到 Circular Quay 站，火车到 Redfern/Central（约10–15分钟）。',al:'Kiama 单程约2小时，别安排太满，17:00 后返程。',it:[
+{t:'08:30–10:00',n:'悉尼大学 四方庭院',p:'syd-usyd',wish:1,w:'University of Sydney Quadrangle',b:'⭐ 早晨人少、光线好',d:'哈利波特风砂岩庭院与大礼堂。',tr:'Redfern 站步行约10分钟'},
+{t:'10:30–18:30',n:'South Coast 线：Kiama 喷水洞 + Gerringong',p:'syd-kia',pl:['syd-kia','syd-ger'],wish:1,w:'Kiama Blowhole',b:'⭐ 下午在 Gerringong 海边草坪；17:00 后返程',d:'Kiama 看喷水洞，再一站到 Gerringong 小镇海边。',tr:'South Coast 线火车（刷卡），单程约2–2.5小时'}]},
+{id:'12-25',date:'12.25 周五 圣诞',badge:'悉尼→皇后镇',w:'20/9°C',wear:'短袖+抓绒+防风外套',stay:'zqn-haka',st:'Haka House Queenstown Lakefront · 88-90 Lake Esplanade',dep:'05:30 从 YHA 出发，Circular Quay 乘 T8 到悉尼机场 T1（节假日班次少，提前查时刻）。皇后镇 SuperShuttle 送到青旅门口。',al:'🎄 圣诞节：Fergburger 休息，新西兰大部分商店也休息，晚饭请提前确认哪家开；Orbus 公交通常停运或减班。',it:[
+{t:'09:15–14:15',n:'VA161 飞皇后镇 + SuperShuttle',p:'zqn-apt',w:'Queenstown Airport',b:'靠窗看南阿尔卑斯雪山',d:'14:15 抵达，出口乘 SuperShuttle (#9967441)。入境新西兰要申报食品和户外鞋。',tr:'VA161 → SuperShuttle'},
+{t:'15:30–16:30',n:'📱 买 Skinny 电话卡 + Bee 公交卡',p:'zqn-super',w:'Queenstown New Zealand',b:'⚠️ 圣诞节大部分商店休息，可能买不到',d:'Skinny Travel 卡约 NZ$20，在绿色超市（Woolworths）买；Bee 卡用于 Orbus 公交。12.25 若没买到，别硬找：12.26 晚上从米尔福德回来后（超市约 20:00 前）或 12.27 早上再买——12.27 去 Jack\'s Point 坐 Orbus 4 路前一定要有 Bee 卡。建议先备一张 eSIM 兜底。',tr:'Haka House 步行约 10 分钟到镇中心'},
+{t:'16:30–20:30',n:'湖畔与皇后镇花园散步 / Skyline',p:'zqn-gar',pl:['zqn-gar','zqn-sky'],w:'Queenstown Gardens',b:'⭐ 19:00–21:30 日落很晚',d:'Skyline 缆车和 Luge 圣诞节营业情况需官网确认；不开放就沿湖散步。',tr:'湖畔步行 10–15 分钟'}]},
+{id:'12-26',date:'12.26 周六 节礼日',badge:'米尔福德峡湾',w:'17/8°C 多雨',wear:'防水冲锋衣+防滑鞋',stay:'zqn-haka',st:'Haka House · 88-90 Lake Esplanade',dep:'一日游可选镇中心接送点，约 06:50–07:00 上车。',al:'⚠️ 订单文件里还没有米尔福德预订，请尽快订；晚上回来吃 Fergburger。',it:[
+{t:'07:00–19:45',n:'米尔福德峡湾 大巴 + 游船一日游',p:'zqn-mil',wish:1,w:'Milford Sound',b:'⭐ 雨天瀑布最多、云雾最美',d:'沿途 Eglinton 山谷、Mirror Lakes、荷马隧道；峡湾游船约2小时。带防沙蝇喷雾。',tr:'一日游观光大巴，往返约12小时'},
+{t:'20:15',n:'📱 补买 Skinny 电话卡 + Bee 卡（若 12.25 没买到）',p:'zqn-super',w:'Queenstown New Zealand',b:'⭐ 回到镇上后立即买，明天要用 Bee 卡',d:'同 12.25 的步骤；买好后在手机上激活，并把 Bee 卡充值（Jack\'s Point 往返约需几个纽币）。',tr:'大巴落客点步行到镇中心超市'},
+{t:'20:30',n:'Fergburger 夜宵',p:'zqn-ferg',w:'Fergburger',b:'营业到深夜',d:'点 Ferg Deluxe 或鹿肉堡。',tr:'湖畔步行约10分钟'}]},
+{id:'12-27',date:'12.27 周日',badge:'瓦纳卡 & 杰克角',w:'21/10°C 晴',wear:'亮色针织+防风外套',stay:'zqn-nom',st:'Nomads Queenstown · 5/11 Church St',dep:'早上从 Haka House 退房，把行李寄存到 Nomads（15:00 才入住），步行2分钟到 Athol St 候车。',al:'⚠️ 瓦纳卡巴士未在订单中，请核实 InterCity / Ritchies / 其他公司当日时刻并预订。',it:[
+{t:'09:15–15:30',n:'瓦纳卡湖 & 孤独的树',p:'zqn-wan',wish:1,w:'That Wanaka Tree',b:'⭐ 上午到中午湖水最蓝',d:'翻越 Crown Range 约1.5小时，湖边散步、吃 Patagonia 冰淇淋，下午返回。',tr:'Athol St 乘巴士往返（需预订）'},
+{t:'17:00–20:30',n:"Jack's Point 日落",p:'zqn-jack',wish:1,w:'Jacks Point Queenstown',b:'⭐ 18:30–20:30 卓越山脉金色',d:'游客极少。回程班次要提前确认。',tr:'Orbus 4 路（Bee 卡）'},
+{t:'备选',n:'备选：Arrowtown 箭镇',p:'zqn-arrow',w:'Arrowtown',b:'⭐ 下午/傍晚',d:'淘金小镇，有华人矿工村遗址，人文气息浓；如想替代 Jack\'s Point 可去。Glenorchy 景色很美，但公共交通班次少，需另订接驳/半日游，行程里不建议硬塞。',tr:'Orbus 1 路约30分钟'}]},
+{id:'12-28',date:'12.28 周一',badge:'皇后镇→库克山→费尔利',w:'19/7°C',wear:'抓绒+防风外套',stay:'tek-fair',st:'Gladstone Hotel · 43 Main St, Fairlie',dep:'07:25 出门，步行2分钟到 Athol St 中间站点，提前15分钟向司机报到。',it:[
+{t:'07:45–16:04',n:'GreatSights GA9662（途经库克山）',p:'tek-cook',w:'Aoraki Mount Cook',b:'⭐ 中午抵达，雪山最清晰',d:'途经 Cromwell、Lake Pukaki，在库克山停留，16:04 抵 Fairlie。',tr:'GreatSights GA9662（Ref 1A27752）'},
+{t:'16:15–20:00',n:'入住 Gladstone Hotel',p:'tek-fair',w:'Fairlie New Zealand',b:'傍晚宁静乡村氛围',d:'下车步行约2分钟，晚餐在酒馆或小镇。',tr:'步行 2 分钟'}]},
+{id:'12-29',date:'12.29 周二',badge:'费尔利→蒂卡波',w:'19/7°C',wear:'夜晚务必羽绒+帽子',stay:'tek-stay',st:'Lakes Edge Lodge · 2 Lakeside Dr（订单姓名 Yajing Fu）',dep:'出门买 Fairlie Bakehouse 肉派，11:10 前到 BP 加油站外候车。',it:[
+{t:'08:30–11:10',n:'Fairlie Bakehouse 肉派',p:'tek-fair',w:'Meat pie',b:'⭐ 8:30–9:30 最热最酥',d:'Pork Belly & Apple Sauce、Salmon & Bacon。',tr:'酒店同条街步行 1 分钟'},
+{t:'11:25–17:30',n:'IC9557 到蒂卡波 + 好牧羊人教堂 + 约翰山',p:'tek-church',pl:['tek-dark','tek-stay','tek-church','tek-john'],w:'Church of the Good Shepherd Lake Tekapo',b:'⭐ 14:00–17:00 湖水奶蓝；鲁冰花季接近尾声',d:'12:05 抵达，放行李后沿湖走到教堂，体力好可上约翰山喝 Astro Cafe。',tr:'IC9557 40分钟；镇内步行'},
+{t:'22:00–23:30',n:'暗夜星空',p:'tek-john',w:'Lake Tekapo night sky',b:'⭐ 22:30 后银河清晰',d:'可预订 Dark Sky Project 观星团，或湖边自助观星（极冷）。',tr:'步行'}]},
+{id:'12-30',date:'12.30 周三',badge:'蒂卡波→基督城→新加坡',w:'22/12°C',wear:'舒适登机装',stay:'tek-stay',st:'Lakes Edge Lodge · 2 Lakeside Dr',dep:'08:45 退房，步行到 Dark Sky 外候车，09:15 发车。',it:[
+{t:'09:15–12:30',n:'Tekapo Bus TKB1 → Hornby',p:'tek-hornby',w:'Hornby Christchurch',b:'提前15分钟到',d:'Voucher #2530 / PIN #2531。',tr:'Tekapo Bus 约3小时15分'},
+{t:'12:30–14:15',n:'Hornby 午餐 + Woolworths 伴手礼',p:'tek-hornby',w:'Manuka honey',b:'⭐ 比机场便宜',d:'买麦卢卡蜂蜜、Whittaker\'s 巧克力、羊毛制品，塞进托运行李。',tr:'下车即达'},
+{t:'14:15–17:05',n:'去机场，NZ64 回新加坡',p:'tek-chc',w:'Christchurch Airport',b:'14:45 前到机场',d:'Metro 125 路或 Uber 约15–20分钟。',tr:'Metro 125 / Uber'}]}];
+
+const F=[
+['mel','Overlay Coffee',1,'Latte','320 Little Lonsdale St','7:30–16:00（出发前核实）','Peanut Cream Latte','紧邻 VU City Tower','mel-ovl'],
+['mel','Dukes Coffee Roasters',1,'Flat white','247 Flinders Ln','周日休息','澳白、拿铁','12.19 周六去','mel-dukes'],
+['mel','Lune Croissanterie CBD',1,'Croissant','161 Collins St','仅周一至五','杏仁可颂','12.21 周一早','mel-lune'],
+['mel','Operator 25',1,'Eggs Benedict','25 Wills St','约 7:00–16:00','咸口班尼迪克蛋、软壳蟹汉堡','避开甜法式吐司','mel-op25'],
+['mel','Max on Hardware',1,'Paella','54-58 Hardware Ln','约 11:30–21:30','海鲜烩饭、牛肉沙拉、蒜香辣海鲜意面','晚餐','mel-max'],
+['mel','Plus Coffee & Kitchen',1,'Çılbır','28 Leicester St','早午餐时段','Turkish Egg With Special Lamb','维妈北侧','mel-plus'],
+['mel','DOH',1,'Doughnut','9 Dhanga Djeembana Walk','上午至下午','黑芝麻拿铁、爆浆甜甜圈','维妈旁','mel-doh'],
+['syd','Anita Gelato',1,'Gelato','180 Campbell Parade, Bondi（另有 Barangaroo 等店）','约 10:00–22:30','开心果、Cookieman','Bondi 店在冰山泳池旁','syd-anita'],
+['syd','Doyles on the Wharf',0,'Fish and chips','Watsons Bay Wharf','约 11:30–21:00','炸鱼薯条','下渡轮即到','syd-wat'],
+['nz','Fergburger / Fergbaker',0,'Hamburger','42 Shotover St, Queenstown','约 8:00–凌晨；⚠️12.25 休息','Ferg Deluxe、鹿肉堡','12.26 晚吃','zqn-ferg'],
+['nz','Fairlie Bakehouse',0,'Meat pie','74 Main St, Fairlie','约 6:00–16:30','Pork Belly & Apple Sauce 派','12.29 早上','tek-fair'],
+['nz','Kohan 湖畔日料',0,'Sashimi','Rapuwai Lane, Lake Tekapo','出发前核实','三文鱼盖饭','蒂卡波高山三文鱼','tek-church']];
+// ---------- 地图 ----------
+const map=L.map('map').setView([-39,158],4);
+const LY={
+  gm: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=zh-CN', { maxZoom: 20, attribution: '&copy; Google Maps' }),
+  gs: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=zh-CN', { maxZoom: 20, attribution: '&copy; Google Satellite' }),
+  osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' })
+};
+let cur=LY.gm.addTo(map),gSel=null;
+function gUpdate(){}
+function lay(k,b){map.removeLayer(cur);cur=LY[k].addTo(map);document.querySelectorAll('#lyr .tb').forEach(x=>x.classList.remove('on'));if(b)b.classList.add('on')}
+const col={stay:'#7c3aed',sight:'#2f7d3a',food:'#e11d48',transit:'#2563eb',shop:'#d97706'};const MK={};let route=null;
+Object.values(P).forEach(p=>{const m=L.circleMarker([p.lat,p.lng],{radius:8,fillColor:col[p.cat],color:'#fff',weight:2,fillOpacity:.95}).addTo(map);
+ m.bindTooltip(p.name);m.bindPopup('<b>'+p.name+'</b><br>'+p.info+'<br><a target="_blank" href="https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng+'">在 Google Maps 打开</a>');MK[p.id]=m});
+function focusP(id){sw('it');const p=P[id];gSel={id};gUpdate();map.flyTo([p.lat,p.lng],15,{duration:.8});setTimeout(()=>MK[id].openPopup(),500)}
+function reg(r,b){gSel={reg:r};gUpdate();document.querySelectorAll('#regs .tb').forEach(x=>x.classList.remove('on'));b&&b.classList.add('on');
+ const B={all:[[-46,142],[-33,174]],mel:[[-38.2,144.85],[-37.75,145.05]],syd:[[-34.78,150.78],[-33.82,151.31]],zqn:[[-45.12,167.85],[-44.62,169.18]],tek:[[-44.15,170.05],[-43.45,172.6]]};map.flyToBounds(B[r],{padding:[30,30]})}
+function msz(s,b){const sp=document.getElementById('split'),mc=document.getElementById('mapc');sp.classList.remove('small','medium');mc.classList.remove('full');
+ if(s==='large')mc.classList.add('full');else sp.classList.add(s);
+ document.querySelectorAll('#szs .tb:not(.exit)').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('#szs .tb')[s==='small'?0:s==='medium'?1:2].classList.add('on');setTimeout(()=>map.invalidateSize(),200)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('mapc').classList.contains('full'))msz('small')});
+
+// ---------- 渲染 ----------
+function ptsOf(d){const s=[d.stay];d.it.forEach(i=>(i.pl||[i.p]).forEach(x=>s.push(x)));return s.filter((x,i,a)=>x&&a.indexOf(x)===i||i===0)}
+function gLink(d){const a=ptsOf(d).map(id=>P[id].lat+','+P[id].lng);if(a.length<2)return '#';const o=a[0],de=a[a.length-1],w=a.slice(1,-1).join('|');
+ return 'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+o+'&destination='+de+(w?'&waypoints='+encodeURIComponent(w):'')}
+function render(f='all'){const L2=f==='all'?D:D.filter(d=>d.id===f);
+ document.getElementById('list').innerHTML=L2.map(d=>`<div class="day"><div class="dh"><div class="dt"><span>${d.date}</span><span class="badge">${d.badge}</span></div><span class="wp">🌤️ ${d.w}</span></div><div class="db">
+ <div class="stay">🏨 <b>住宿：</b>${d.st}<br><b class="g">🚶 从住处出发：</b>${d.dep}</div>${d.al?`<div class="alert">${d.al}</div>`:''}
+ <a class="rt" target="_blank" href="${gLink(d)}">🧭 在 Google 地图查看当日公交路线 ↗</a>
+ ${d.it.map(i=>`<div class="fi"><div class="fh"><div class="fr"><div><span class="tm">${i.t}</span><span class="nm">${i.n}</span>${i.wish?'<span class="wish">⭐心愿单</span>':''}${i.exp?'<span class="exp">🎡体验</span>':''}</div>
+ <div class="ab"><button class="loc" onclick="focusP('${i.p}')">📍定位</button><button class="unf" onclick="tf(this)">▶ 展开</button></div></div>
+ <div class="trn">🚌 出行：${i.tr}</div><div class="bt">🕒 ${i.b}</div></div>
+ <div class="fb"><div class="pic" data-q="${i.w}"></div><div class="ds">${i.d}</div></div></div>`).join('')}</div></div>`).join('');
+ if(route){map.removeLayer(route);route=null}gSel=f==='all'?null:{day:L2[0]};gUpdate();
+ if(f!=='all'){const d=L2[0];
+  const c=ptsOf(d).map(id=>[P[id].lat,P[id].lng]);if(c.length>1){route=L.polyline(c,{color:'#2f7d3a',weight:3,dashArray:'7,7'}).addTo(map);map.flyToBounds(route.getBounds(),{padding:[40,40],maxZoom:14})}else map.flyTo(c[0],13)}}
+function tf(b){const it=b.closest('.fi');it.classList.toggle('open');const o=it.classList.contains('open');b.textContent=o?'▼ 收起':'▶ 展开';
+ if(o){const p=it.querySelector('.pic');if(!p.querySelector('img'))fillImg(p,p.dataset.q)}}
+function allF(o){document.querySelectorAll('#list .fi').forEach(it=>{const op=it.classList.contains('open');if(o!==(op?1:0)){tf(it.querySelector('.unf'))}})}
+document.getElementById('dayBar').innerHTML='<button class="pill on" onclick="fd(\'all\',this)">全部13天</button>'+D.map(d=>`<button class="pill" onclick="fd('${d.id}',this)">${d.id}</button>`).join('');
+function fd(i,b){document.querySelectorAll('#dayBar .pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(i)}
+function rf(c='all'){document.getElementById('fg').innerHTML=F.filter(f=>c==='all'||f[0]===c).map(f=>`<div class="ic"><div class="fp" data-q="${f[3]}"></div><div class="icb"><h3>${f[1]} ${f[2]?'⭐':''}</h3><div>🍽️ <b>必点：</b>${f[6]}</div><div>💡 ${f[7]}</div><div class="mt2">📍 ${f[4]}</div><div class="mt2">🕒 ${f[5]}</div><div><button class="tb" onclick="focusP('${f[8]}')">📍 地图查看</button></div></div></div>`).join('');
+ document.querySelectorAll('#fg .fp').forEach(p=>fillImg(p,p.dataset.q))}
+function ff(c,b){document.querySelectorAll('#fbar .pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');rf(c)}
+
+function sw(t,b){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.nt').forEach(x=>x.classList.remove('on'));
+ document.getElementById('p-'+t).classList.add('on');(b||document.querySelector('.nt')).classList.add('on');if(t==='it')setTimeout(()=>map.invalidateSize(),150);
+ if(t==='wx')wxInit()}
+
+// ---------- 天气 ----------
+const WX={au:{n:'🇦🇺 澳大利亚 · BOM',c:[['墨尔本',-37.8136,144.9631,'https://weather.bom.gov.au/location/r1r0fu-melbourne'],['悉尼',-33.8688,151.2093,'https://weather.bom.gov.au/location/r3gx2f-sydney'],['Kiama / Gerringong',-34.67,150.85,'https://weather.bom.gov.au/']]},
+nz:{n:'🇳🇿 新西兰 · MetService',c:[['皇后镇',-45.0312,168.6626,'queenstown'],['瓦纳卡',-44.697,169.132,'wanaka'],['库克山',-43.734,170.096,'mount-cook'],['费尔利',-44.0991,170.8295,'fairlie'],['蒂卡波',-44.004,170.477,'lake-tekapo'],['基督城',-43.5321,172.6362,'christchurch']]}};
+const WC={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',95:'⛈️',96:'⛈️',99:'⛈️'};
+let wxR='au',wxI=0,wxDone=false;
+function wxInit(){if(!wxDone){wxDone=true;wxShow()}}
+function wxShow(){const R=WX[wxR],c=R.c[wxI];
+ document.getElementById('wxr').innerHTML=Object.keys(WX).map(k=>`<button class="pill ${k===wxR?'on':''}" onclick="wxR='${k}';wxI=0;wxShow()">${WX[k].n}</button>`).join('');
+ document.getElementById('wxc').innerHTML=R.c.map((x,i)=>`<button class="pill ${i===wxI?'on':''}" onclick="wxI=${i};wxShow()">${x[0]}</button>`).join('');
+ const l=document.getElementById('wxl'),b=document.getElementById('wxb');document.getElementById('wxt').textContent=c[0]+' · '+(wxR==='au'?'澳大利亚气象局 BOM':'MetService 新西兰气象局');
+ if(wxR==='au'){l.href=c[3];b.innerHTML='<div id="wxcards"></div>';wxCards(document.getElementById('wxcards'),c[1],c[2],true)}
+ else{l.href='https://www.metservice.com/towns-cities/locations/'+c[3];
+  b.innerHTML='<iframe class="wxf" src="https://services.metservice.com/weather-widget/widget?params=blue|large|portrait|days-3|modern&loc='+c[3]+'"></iframe><div class="mt2" style="padding:6px 10px">上方是 MetService 官方小组件；若显示成别的城市或空白，请点右上角官方页链接。下面是同一地点的逐日预报：</div><div id="wxcards"></div>';wxCards(document.getElementById('wxcards'),c[1],c[2],false)}}
+async function wxCards(el,lat,lng,bom){el.innerHTML='<div style="padding:12px">⏳ 加载实时预报…</div>';
+ const q='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lng+'&timezone=auto&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,uv_index_max';
+ try{const d=await jget(q+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&forecast_days=16');let bm=null;
+  if(bom)try{bm=(await jget(q+'&models=bom_access_global&forecast_days=10')).daily}catch(e){}
+  const D2=d.daily,cu=d.current;
+  let h='<div class="wxnow">'+(WC[cu.weather_code]||'🌡️')+' <b>现在 '+Math.round(cu.temperature_2m)+'°C</b>（体感 '+Math.round(cu.apparent_temperature)+'°C，风 '+Math.round(cu.wind_speed_10m)+' km/h）</div><div class="wxg">';
+  D2.time.forEach((t,i)=>{let S2=D2,j=i,tag='通用模型';
+   if(bm){const k=bm.time.indexOf(t);if(k>=0&&bm.temperature_2m_max[k]!=null){S2=bm;j=k;tag='BOM'}}
+   const trip=t>='2026-12-18'&&t<='2026-12-30',dt=new Date(t+'T00:00');
+   h+=`<div class="wxd ${trip?'trip':''}"><div>${t.slice(5).replace('-','/')} ${dt.toLocaleDateString('zh-CN',{weekday:'short'})}</div><div class="wi">${WC[S2.weather_code[j]]||'🌡️'}</div><b>${Math.round(S2.temperature_2m_max[j])}°</b> / ${Math.round(S2.temperature_2m_min[j])}°<div>🌧 ${(S2.precipitation_sum[j]??0).toFixed(1)} mm</div><div>💨 ${Math.round(S2.wind_speed_10m_max[j])} km/h</div><div>UV ${Math.round(S2.uv_index_max[j]??0)}</div><div class="tg2">${tag}</div></div>`});
+  el.innerHTML=h+'</div>'}catch(e){el.innerHTML='<div style="padding:12px">⚠️ 实时数据加载失败（可能网络限制），请点右上角官方页面链接查看。</div>'}}
+// ---------- 汇率 ----------
+const R={AUD:{CNY:4.7,SGD:.87},NZD:{CNY:4.25,SGD:.79}};
+['AUD','NZD'].forEach(c=>fetch('https://open.er-api.com/v6/latest/'+c).then(r=>r.json()).then(j=>{R[c]={CNY:j.rates.CNY,SGD:j.rates.SGD};document.getElementById('fxs').textContent='(在线汇率)';fxc()}).catch(()=>{}));
+function fxc(){const a=parseFloat(fa.value)||0,c=fc.value;fr.textContent='≈ ¥'+(a*R[c].CNY).toFixed(1)+' CNY / S$'+(a*R[c].SGD).toFixed(1)+' SGD'}
+render();rf();fxc();
+</script></body></html>
